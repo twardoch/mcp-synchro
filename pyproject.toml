@@ -10,35 +10,40 @@ readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
 authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
-keywords = ["mcp", "model-context-protocol", "claude", "cursor", "codex", "gemini", "ai", "sync", "configuration"]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "claude",
+  "cursor",
+  "codex",
+  "gemini",
+  "ai",
+  "sync",
+  "configuration",
+]
 classifiers = [
-    "Development Status :: 3 - Alpha",
-    "Environment :: Console",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: Apache Software License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Topic :: Software Development :: Libraries :: Python Modules",
-    "Topic :: Utilities",
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Utilities",
 ]
 dependencies = [
-    "fire>=0.7.0",
-    "pydantic>=2.0.0",
-    "platformdirs>=4.0.0",
-    "tomli-w>=1.0.0",
-    "rich>=13.0.0",
-    "loguru>=0.7.0",
+  "fire>=0.7.0",
+  "pydantic>=2.0.0",
+  "platformdirs>=4.0.0",
+  "tomli-w>=1.0.0",
+  "rich>=13.0.0",
+  "loguru>=0.7.0",
 ]
 
 [project.optional-dependencies]
-dev = [
-    "pytest>=8.0.0",
-    "pytest-cov>=4.0.0",
-    "ruff>=0.4.0",
-    "mypy>=1.10.0",
-]
+dev = ["pytest>=8.0.0", "pytest-cov>=4.0.0", "ruff>=0.4.0", "mypy>=1.10.0"]
 
 [project.scripts]
 mcp-synchro = "mcp_synchro.cli:main"
@@ -59,10 +64,10 @@ packages = ["src/mcp_synchro"]
 
 [tool.hatch.envs.default]
 dependencies = [
-    "pytest>=8.0.0",
-    "pytest-cov>=4.0.0",
-    "ruff>=0.4.0",
-    "mypy>=1.10.0",
+  "pytest>=8.0.0",
+  "pytest-cov>=4.0.0",
+  "ruff>=0.4.0",
+  "mypy>=1.10.0",
 ]
 
 [tool.hatch.envs.default.scripts]
@@ -91,6 +96,4 @@ testpaths = ["tests"]
 addopts = "-v --tb=short"
 
 [dependency-groups]
-dev = [
-    "pytest>=9.0.2",
-]
+dev = ["pytest>=9.0.2"]

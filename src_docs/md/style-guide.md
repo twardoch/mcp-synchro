@@ -9,10 +9,10 @@ in the repository root for a self-contained reference.
 
 ## Code style
 
-- **Python 3.12+**.  Use `from __future__ import annotations` in every module.
+- **Python 3.12+**. Use `from __future__ import annotations` in every module.
 - **Ruff** enforces formatting and linting (`line-length = 88`, `target-version = "py312"`).
 - **mypy strict** must pass on `src/`.
-- **Type hints** on every function signature.  Prefer `list` / `dict` / `X | Y` over `List` / `Dict` / `Optional`.
+- **Type hints** on every function signature. Prefer `list` / `dict` / `X | Y` over `List` / `Dict` / `Optional`.
 - Functions ≤ 20 lines, files ≤ 200 lines (guidelines, not hard limits).
 - `pathlib.Path` for all file system operations — never `os.path`.
 
@@ -33,7 +33,7 @@ The MCP ecosystem is split:
 - **TOML configs** (Codex CLI): field names are `snake_case` — `mcp_servers`, `always_allow`, `bearer_token_env_var`.
 
 `mcp-synchro` stores the canonical form as `camelCase` in the SoT and in `McpServer` model fields,
-and converts to `snake_case` only when writing Codex TOML.  The conversion helpers live in
+and converts to `snake_case` only when writing Codex TOML. The conversion helpers live in
 `models.py`:
 
 ```python
@@ -43,11 +43,11 @@ def _snake_to_camel(name: str) -> str: ...   # "always_allow" → "alwaysAllow"
 
 The rule is mechanical: insert `_` before every capital letter, lower-case the whole string
 (camel→snake), or capitalize the first letter of each underscore-separated part after the first
-(snake→camel).  The conversion is bijective for the field names used in practice.
+(snake→camel). The conversion is bijective for the field names used in practice.
 
 ### Remote URL keys
 
-The canonical URL field in the SoT is always `url`.  On write, `mcp-synchro` renames it to
+The canonical URL field in the SoT is always `url`. On write, `mcp-synchro` renames it to
 the agent's `remote_url_key`:
 
 - `"url"` — Claude, Cursor, VS Code, Codex, most agents (default)
@@ -78,7 +78,7 @@ Example: `feat(agents): add Antigravity 2.0 support with serverUrl mapping`.
 ## Adding a new agent
 
 1. Add an entry to `src/mcp_synchro/agents.json` following the existing schema.
-2. Run `mcp-synchro list` locally to confirm the agent appears.
-3. Add a test asserting the new agent's ID and paths are present in `load_all_agent_defs()`.
-4. Update `src_docs/md/supported-agents.md` with a new row in the agent table.
-5. Update `CHANGELOG.md`.
+1. Run `mcp-synchro list` locally to confirm the agent appears.
+1. Add a test asserting the new agent's ID and paths are present in `load_all_agent_defs()`.
+1. Update `src_docs/md/supported-agents.md` with a new row in the agent table.
+1. Update `CHANGELOG.md`.

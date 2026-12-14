@@ -1,16 +1,12 @@
 # this_file: src_docs/mkdocs.yml
-
 site_name: mcp-synchro Documentation
 site_description: Synchronize MCP server configurations across 40+ AI agents
 site_author: Adam Twardoch
 site_url: https://twardoch.github.io/mcp-synchro
-
 repo_name: twardoch/mcp-synchro
 repo_url: https://github.com/twardoch/mcp-synchro
 edit_uri: edit/main/src_docs/md/
-
 copyright: Copyright &copy; 2025–2026 Adam Twardoch
-
 theme:
   name: material
   language: en
@@ -61,20 +57,17 @@ theme:
   icon:
     logo: material/sync
     repo: fontawesome/brands/github
-
 plugins:
   - search:
       separator: '[\s​\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
   - minify:
       minify_html: true
-
 extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/twardoch/mcp-synchro
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/mcp-synchro/
-
 markdown_extensions:
   - abbr
   - admonition
@@ -110,21 +103,17 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tilde
-
 nav:
   - Home: index.md
   - User Guide:
-    - Supported Agents: supported-agents.md
-    - Config Format Reference: config-format.md
-    - Path Template Expansion: path-templates.md
+      - Supported Agents: supported-agents.md
+      - Config Format Reference: config-format.md
+      - Path Template Expansion: path-templates.md
   - Contributing: style-guide.md
-
 # Build to docs/ so GitHub Pages serves it directly
 site_dir: ../docs
-
 watch:
   - md/
   - ../src/mcp_synchro/
-
 # Sources live next to this configuration under md/.
 docs_dir: md

@@ -3,6 +3,7 @@
 ## [Unreleased] — 2026-06-29
 
 ### Added
+
 - **GitHub Actions CI** (`.github/workflows/ci.yml`): macOS + Ubuntu matrix, Python 3.12 & 3.13,
   Ruff lint + format check, mypy strict typecheck, pytest, wheel build artifact.
 - **MkDocs documentation** (`src_docs/`): MaterialX theme; pages for Home, Supported Agents,
@@ -24,13 +25,15 @@
   and the distinction from `platformdirs`-managed SoT paths.
 
 ### Changed
+
 - Test count: 120 → 122 (all pass).
 
----
+______________________________________________________________________
 
 ## [Unreleased — May 2026]
 
 ### Added
+
 - 16 new agent definitions in `agents.json` (total: 38 agents):
   - **Crush** (`~/.config/crush/crush.json`) - uses top-level `"mcp"` key with `type` field
   - **OpenCode** (`~/.config/opencode/opencode.json`) - uses `"mcp"` key, `command` as array, `"environment"` instead of `"env"`
@@ -47,6 +50,7 @@
 - Reader/writer support for VTCode format (TOML array-of-tables providers)
 
 ### Changed
+
 - `McpServer` validation now permissive (no hard error when command/url absent) to accommodate agents that store command differently
 
 ## 0.1.0 (unreleased)

@@ -24,22 +24,22 @@ A single **Source of Truth (SoT)** file (`mcp.json`) lives in the user's config 
 
 ### CLI Commands
 
-| Command | Purpose |
-|---------|---------|
-| `push` / `sync` | Push SoT configs to agent config files |
-| `pull_new` | Import servers from agents not yet in SoT |
+| Command             | Purpose                                             |
+| ------------------- | --------------------------------------------------- |
+| `push` / `sync`     | Push SoT configs to agent config files              |
+| `pull_new`          | Import servers from agents not yet in SoT           |
 | `pull_all` / `init` | Replace SoT with deduped merge of all agent configs |
 
 ### Prior Art Reference
 
-| Feature | synchromcp (`_private/synchromcp/`) | mcp-xync (`_private/mcp-xync/`) |
-|---------|-----------------------------------|---------------------------------|
-| CLI framework | `fire` | `typer` |
-| Config management | Manual platform detection | `dynaconf` + `platformdirs` |
-| Agent definitions | Hardcoded in `config.py` | `client_definitions.json` |
-| Key insight | Readers/writers preserve non-MCP data | Global + project config tiers |
-| Key insight | camelCase/snake_case auto-conversion | Fuzzy matching, interactive wizard |
-| Key insight | Mount support for external volumes | Backup before write |
+| Feature           | synchromcp (`_private/synchromcp/`)   | mcp-xync (`_private/mcp-xync/`)    |
+| ----------------- | ------------------------------------- | ---------------------------------- |
+| CLI framework     | `fire`                                | `typer`                            |
+| Config management | Manual platform detection             | `dynaconf` + `platformdirs`        |
+| Agent definitions | Hardcoded in `config.py`              | `client_definitions.json`          |
+| Key insight       | Readers/writers preserve non-MCP data | Global + project config tiers      |
+| Key insight       | camelCase/snake_case auto-conversion  | Fuzzy matching, interactive wizard |
+| Key insight       | Mount support for external volumes    | Backup before write                |
 
 ## Development Commands
 
@@ -68,15 +68,15 @@ uvx hatch build
 
 ## Package Stack
 
-| Package | Purpose |
-|---------|---------|
-| `fire` | CLI framework |
-| `pydantic` v2 | Data validation, mcpServers models |
-| `platformdirs` | Cross-platform config directory |
-| `tomli` / `tomli-w` | TOML read/write (Codex configs) |
-| `rich` | Console output, full path reporting |
-| `loguru` | Logging with `--verbose` mode |
-| `hatch-vcs` | Semver from git tags |
+| Package             | Purpose                             |
+| ------------------- | ----------------------------------- |
+| `fire`              | CLI framework                       |
+| `pydantic` v2       | Data validation, mcpServers models  |
+| `platformdirs`      | Cross-platform config directory     |
+| `tomli` / `tomli-w` | TOML read/write (Codex configs)     |
+| `rich`              | Console output, full path reporting |
+| `loguru`            | Logging with `--verbose` mode       |
+| `hatch-vcs`         | Semver from git tags                |
 
 ## Build System
 
@@ -91,6 +91,7 @@ uvx hatch build
 ### mcpServers Structure
 
 The canonical JSON shape (originated from Claude Desktop):
+
 ```json
 {
   "mcpServers": {

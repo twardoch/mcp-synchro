@@ -2,7 +2,7 @@
 
 ## Language & runtime
 
-- **Python 3.12+**.  `from __future__ import annotations` at the top of every module.
+- **Python 3.12+**. `from __future__ import annotations` at the top of every module.
 - Target CPython; no PyPy-specific workarounds.
 
 ## Formatting & linting
@@ -20,7 +20,7 @@
 ## Structure
 
 - `src/` layout; package is `mcp_synchro`.
-- Functions ≤ 20 lines (guideline).  Split helpers out rather than nesting.
+- Functions ≤ 20 lines (guideline). Split helpers out rather than nesting.
 - Files ≤ 200 lines (guideline).
 - `pathlib.Path` for all filesystem operations.
 - `loguru` for logging; `--verbose` flag enables DEBUG level.
@@ -42,11 +42,11 @@ Update the comment if you move the file.
 
 The MCP ecosystem splits on naming:
 
-| Context | Convention | Example |
-|---------|-----------|---------|
-| JSON configs (most agents) | camelCase | `mcpServers`, `alwaysAllow` |
-| TOML configs (Codex CLI) | snake_case | `mcp_servers`, `always_allow` |
-| Python model fields | camelCase | `McpServer.alwaysAllow` |
+| Context                    | Convention | Example                       |
+| -------------------------- | ---------- | ----------------------------- |
+| JSON configs (most agents) | camelCase  | `mcpServers`, `alwaysAllow`   |
+| TOML configs (Codex CLI)   | snake_case | `mcp_servers`, `always_allow` |
+| Python model fields        | camelCase  | `McpServer.alwaysAllow`       |
 
 `_camel_to_snake` / `_snake_to_camel` in `models.py` are the only converters; use them instead
 of ad-hoc string manipulation.
@@ -56,7 +56,7 @@ Round-trip is bijective for all field names in practice.
 
 ### Canonical URL field
 
-The SoT always stores remote server URLs under the `"url"` key.  Agent-specific URL keys
+The SoT always stores remote server URLs under the `"url"` key. Agent-specific URL keys
 (`serverUrl` for Antigravity, `httpUrl` for legacy Gemini) are applied at write time via
 `AgentDef.remote_url_key` and `_normalize_for_agent()`.
 
@@ -97,7 +97,7 @@ Types: `feat`, `fix`, `test`, `docs`, `chore`, `refactor`, `perf`.
 ## Adding a new agent
 
 1. Add entry to `src/mcp_synchro/agents.json`.
-2. Run `mcp-synchro list` to verify.
-3. Add a test asserting the new ID and paths in `load_all_agent_defs()`.
-4. Add a row to `src_docs/md/supported-agents.md`.
-5. Add an entry to `CHANGELOG.md`.
+1. Run `mcp-synchro list` to verify.
+1. Add a test asserting the new ID and paths in `load_all_agent_defs()`.
+1. Add a row to `src_docs/md/supported-agents.md`.
+1. Add an entry to `CHANGELOG.md`.
